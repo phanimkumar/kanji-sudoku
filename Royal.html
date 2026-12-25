@@ -10,7 +10,7 @@
   <meta name="description"
   content="Play Royal Sudoku online using symbolic chess pieces instead of numbers.">
 
-  
+
   <link rel="icon" href="/logo.png">
 
   <link rel="stylesheet" href="Royal.css" />
@@ -99,6 +99,43 @@ src="https://pl29640384.effectivecpmnetwork.com/16ef3b8886c17de5f5870af71ad1f771
   </div>
 
 </div>
+
+<!-- End-of-game pop-up -->
+<div id="endOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.82); align-items:center; justify-content:center; z-index:1000;">
+  <div style="background:#111827; color:#fff; padding:24px; border-radius:14px; text-align:center; min-width:260px; box-shadow:0 12px 40px rgba(0,0,0,.6);">
+    <h2 id="endText" style="margin:0 0 14px; color:#fff;"></h2>
+    <button id="endRestartBtn" style="background:#fff; color:#000; font-size:14px; font-weight:bold; border:none; padding:10px 18px; border-radius:10px; cursor:pointer;">Play Again</button>
+    <a
+      href="https://sudokumultiverse.itch.io/free-sudoku-puzzles"
+      target="_blank"
+      rel="noopener"
+      onclick="gtag('event', 'free_puzzles_click', { game: 'royal' });"
+      style="display:block; margin-top:16px; padding:10px 14px; border:1px solid #ffd21a; border-radius:10px; color:#ffe26b; font-weight:bold; text-decoration:none;"
+    >🖨️ Get 10 free printable puzzles</a>
+  </div>
+</div>
+
+<script>
+  // Open the pop-up when Royal.js writes "Completed" or "Game Over" in #message
+  (function () {
+    var message = document.getElementById('message');
+    var overlay = document.getElementById('endOverlay');
+
+    new MutationObserver(function () {
+      var text = message.textContent;
+      var ended = text === 'Completed' || text === 'Game Over';
+      if (ended) {
+        document.getElementById('endText').textContent = text === 'Completed' ? 'Completed 🎉' : text;
+      }
+      overlay.style.display = ended ? 'flex' : 'none';
+    }).observe(message, { childList: true, characterData: true, subtree: true });
+
+    document.getElementById('endRestartBtn').onclick = function () {
+      overlay.style.display = 'none';
+      document.getElementById('newGameBtn').click();
+    };
+  })();
+</script>
 
 <script src="Royal.js"></script>
 
