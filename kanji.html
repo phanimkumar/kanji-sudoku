@@ -185,6 +185,43 @@ src="https://pl29640384.effectivecpmnetwork.com/16ef3b8886c17de5f5870af71ad1f771
 </div>
 
 
+<!-- End-of-game pop-up -->
+<div id="endOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.82); align-items:center; justify-content:center; z-index:1000;">
+  <div style="background:#111827; color:#fff; padding:24px; border-radius:14px; text-align:center; min-width:260px; box-shadow:0 12px 40px rgba(0,0,0,.6);">
+    <h2 id="endText" style="margin:0 0 14px; color:#fff;"></h2>
+    <button id="endRestartBtn" style="background:#fff; color:#000; font-weight:bold; border:none; padding:10px 18px; border-radius:10px; cursor:pointer;">Play Again</button>
+    <a
+      href="https://sudokumultiverse.itch.io/free-sudoku-puzzles"
+      target="_blank"
+      rel="noopener"
+      onclick="gtag('event', 'free_puzzles_click', { game: 'kanji' });"
+      style="display:block; margin-top:16px; padding:10px 14px; border:1px solid #ffd21a; border-radius:10px; color:#ffe26b; font-weight:bold; text-decoration:none;"
+    >🖨️ Get 10 free printable puzzles</a>
+  </div>
+</div>
+
+<script>
+  // Show the end-of-game messages from script.js in the pop-up instead of a browser alert
+  (function () {
+    var browserAlert = window.alert.bind(window);
+    var overlay = document.getElementById('endOverlay');
+
+    window.alert = function (msg) {
+      if (msg === 'You Win!' || msg === 'Game Over') {
+        document.getElementById('endText').textContent = msg === 'You Win!' ? 'You Win! 🎉' : msg;
+        overlay.style.display = 'flex';
+      } else {
+        browserAlert(msg);
+      }
+    };
+
+    document.getElementById('endRestartBtn').onclick = function () {
+      overlay.style.display = 'none';
+      document.getElementById('new-game-btn').click();
+    };
+  })();
+</script>
+
 <script src="script.js" defer></script>
 
 </body>
